@@ -195,7 +195,7 @@ Fill in `backend/.env`:
 | `DB_USER`      | MySQL user                                   | `root`                   |
 | `DB_PASSWORD`  | MySQL password                               |                          |
 | `DB_NAME`      | Database name                                | `webapp_db`              |
-| `JWT_SECRET`   | **Required.** A long random string used to sign tokens | `openssl rand -hex 32` |
+| `JWT_SECRET`   | **Required.**  | `openssl rand -hex 32` |
 | `FRONTEND_URL` | Allowed CORS origin                          | `http://localhost:5173`  |
 
 Set `NODE_ENV=production` when deploying over HTTPS so the cookie is sent with the `secure` flag.
@@ -216,38 +216,3 @@ cd frontend
 npm run build      # outputs to dist/
 npm run preview    # serves the build locally
 ```
-
----
-
-##  Security notes
-
-- Passwords are hashed with **bcrypt** (10 salt rounds) and never returned by the API
-- The JWT lives in an **httpOnly** cookie, so page scripts can't read it, which limits the damage from XSS
-- `SameSite=lax` plus a CORS allow-list help protect against CSRF
-- Login answers "invalid credentials" whether the email or the password is wrong, so it doesn't reveal which emails are registered
-- Order totals are **always calculated on the server**
-- Every query uses placeholders, and user search input is escaped
-
----
-
-##  Possible improvements
-
-- Automated tests (Jest / Supertest for the API, Vitest for the frontend)
-- Admin dashboard to manage products, orders and messages
-- Order status updates (pending → preparing → ready)
-- Online payments (e.g. a Stripe test mode)
-- Docker Compose setup for a one-command start
-- English translation (the UI is currently in Italian)
-
----
-
-##  Author
-
-**[Brescia Andrea]** — start2impact student
-
-
----
-
-##  License
-
-Made for learning as part of the **start2impact** program. Hero and section images come from [Unsplash](https://unsplash.com).
